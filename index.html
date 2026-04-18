@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow & Style | Premium Salon & Spa</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --secondary-color: #fce4ec;
+            --dark-color: #2d3436;
+            --text-gray: #636e72;
+            --light-color: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Reusable Components */
+        .section-padding { padding: 80px 8%; }
+        .heading {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .heading::after {
+            content: '';
+            width: 60px; height: 3px;
+            background: var(--primary-color);
+            position: absolute; bottom: -10px; left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 15px 8%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%; top: 0; z-index: 1000;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 26px; font-weight: 700; color: var(--primary-color); }
+        .logo span { color: var(--dark-color); }
+        
+        /* Desktop Menu */
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: var(--dark-color); font-weight: 600; transition: var(--transition); }
+        nav ul li a:hover { color: var(--primary-color); }
+
+        /* Hamburger Icon */
+        .menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white;
+        }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .btn {
+            display: inline-block; padding: 15px 35px;
+            background: var(--primary-color); color: #fff;
+            text-decoration: none; border-radius: 50px;
+            font-weight: 600; transition: var(--transition);
+            border: none; cursor: pointer;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3); }
+
+        /* About Section */
+        .about { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .about-img { flex: 1; min-width: 200px; }
+        .about-img img { width: 100%; border-radius: 20px; box-shadow: 20px 20px 0 var(--secondary-color); }
+        .about-text { flex: 1; min-width: 300px; }
+
+        /* Team Section */
+        .team-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .team-member { text-align: center; }
+        .team-member img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid var(--secondary-color); }
+
+        /* Footer */
+        footer { background: var(--dark-color); color: white; text-align: center; padding: 40px 8%; }
+        .social-icons { margin: 20px 0; }
+        .social-icons i { margin: 0 10px; font-size: 20px; cursor: pointer; transition: 0.3s; }
+        .social-icons i:hover { color: var(--primary-color); }
+
+        /* Mobile View Sidebar Styles */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            
+            .menu-btn { display: block; }
+
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%; /* Initially hidden */
+                width: 250px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: 0.4s ease;
+                z-index: 1001;
+            }
+
+            nav ul.active {
+                right: 0; /* Show sidebar */
+            }
+
+            nav ul li {
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Glow<span>Style</span></div>
+            <div class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="navMenu">
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="#">Home</a></li>
+                <li><a href="about us.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Expert Care For Your Hair & Skin</h1>
+            <p>Pune's finest salon experience, now just a click away.</p>
+            <a href="booking.html" class="btn">Book Appointment</a>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding about">
+        <div class="about-img">
+            <img src="salon interior.jpg" alt="Salon Interior">
+        </div>
+        <div class="about-text">
+            <h2>Welcome to Glow & Style.</h2>
+            <p>We have been providing top-notch beauty services for the past 10 years. Our expert stylists are dedicated to helping you achieve a look that perfectly complements your personality.</p>
+            <br>
+            <ul>
+                <li><i class="fas fa-check-circle text-primary"></i> Hygienic & Safe Environment.</li>
+                <li><i class="fas fa-check-circle text-primary"></i> Certified Beauticians.</li>
+                <li><i class="fas fa-check-circle text-primary"></i> Use of Premium Brands.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="heading">Our Professional Stylists</h2>
+        <div class="team-container">
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=400&q=80" alt="Stylist 1">
+                <h4>Aaryan Sharma</h4>
+                <p>Hair Specialist</p>
+            </div>
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=400&q=80" alt="Stylist 2">
+                <h4>Priya Patil</h4>
+                <p>Makeup Artist</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GlowStyle Salon. | All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        // Toggle sidebar when clicking hamburger icon
+        menuToggle.addEventListener('click', (e) => {
+            navMenu.classList.toggle('active');
+            e.stopPropagation(); // Stop click from bubbling to document
+        });
+
+        // Close sidebar when clicking anywhere outside or on a link
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && e.target !== menuToggle) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Optional: Close sidebar when a link is clicked
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

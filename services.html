@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Glow & Style Salon</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --secondary-color: #fce4ec;
+            --dark-color: #2d3436;
+            --text-gray: #636e72;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        header {
+            background: var(--white);
+            padding: 15px 8%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+        .logo span { color: var(--dark-color); }
+        
+        /* Nav Links for Desktop */
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: var(--dark-color); font-weight: 600; transition: var(--transition); }
+        nav ul li a:hover { color: var(--primary-color); }
+
+        /* Hamburger Menu Icon */
+        .menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        /* Mobile Sidebar Overlay */
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            visibility: hidden;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -280px; /* Hidden by default */
+            width: 280px;
+            height: 100%;
+            background: var(--white);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            z-index: 1002;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.active { right: 0; }
+        .nav-overlay.active { visibility: visible; opacity: 1; }
+
+        .close-btn {
+            align-self: flex-end;
+            font-size: 24px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin-bottom: 25px; }
+        .sidebar ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .sidebar ul li a:hover { color: var(--primary-color); }
+
+        /* Services Hero */
+        .services-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* Services Grid */
+        .services-section { padding: 80px 8%; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--dark-color); }
+        .section-title p { color: var(--primary-color); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-box {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .service-box:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(233, 30, 99, 0.1); }
+
+        .service-img { height: 200px; width: 100%; object-fit: cover; }
+
+        .service-info { padding: 25px; }
+        .service-info h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--primary-color); }
+        .service-info p { color: var(--text-gray); font-size: 0.95rem; margin-bottom: 20px; }
+
+        .service-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px dashed #ddd;
+        }
+
+        .price { font-size: 1.2rem; font-weight: 700; color: var(--dark-color); }
+        .duration { font-size: 0.9rem; color: var(--text-gray); }
+
+        .book-btn {
+            display: block;
+            text-align: center;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px;
+            margin-top: 15px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover { background: var(--dark-color); }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        /* Media Queries for Mobile Sidebar */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .menu-btn { display: block; }
+            .services-hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Glow<span>Style</span></a>
+            
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about us.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+
+            <div class="menu-btn" id="openMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <div class="nav-overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about us.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+        </ul>
+    </div>
+
+    <section class="services-hero">
+        <div>
+            <h1>Our Services</h1>
+            <p>Quality Grooming for Men & Women</p>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="section-title">
+            <p>What We Offer</p>
+            <h2>Best Services for You</h2>
+        </div>
+
+        <div class="services-container">
+            <div class="service-box">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=500&q=80" alt="Hair Styling" class="service-img">
+                <div class="service-info">
+                    <h3>Hair Styling & Cut</h3>
+                    <p>Professional hair cutting and styling tailored to your face shape and the latest trends.</p>
+                    <div class="service-details">
+                        <span class="duration"><i class="far fa-clock"></i> 45 Mins</span>
+                        <span class="price">₹250 - ₹800</span>
+                    </div>
+                    <a href="booking.html" class="book-btn">Book Appointment</a>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80" alt="Facial" class="service-img">
+                <div class="service-info">
+                    <h3>Premium Facial</h3>
+                    <p>Experience our Ayurvedic and Hydra facials for deep skin cleansing and a natural glow.</p>
+                    <div class="service-details">
+                        <span class="duration"><i class="far fa-clock"></i> 60 Mins</span>
+                        <span class="price">₹1200 - ₹3500</span>
+                    </div>
+                    <a href="booking.html" class="book-btn">Book Appointment</a>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <img src="https://wallpaperaccess.com/full/2008655.jpg" alt="Bridal Makeup" class="service-img">
+                <div class="service-info">
+                    <h3>Bridal Makeover</h3>
+                    <p>Professional and HD makeup services available for the most special day of your life.</p>
+                    <div class="service-details">
+                        <span class="duration"><i class="far fa-clock"></i> 3-4 Hours</span>
+                        <span class="price">₹5000 - ₹15000</span>
+                    </div>
+                    <a href="booking.html" class="book-btn">Book Appointment</a>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <img src="https://thumbs.dreamstime.com/b/hair-care-client-hairdresser-applying-nourishing-mask-girl-s-hair-beauty-salon-hair-care-client-hairdresser-345677283.jpg?w=992" alt="Hair Spa" class="service-img">
+                <div class="service-info">
+                    <h3>Nourishing Hair Spa</h3>
+                    <p>Experience our exclusive Hair Spa to enhance hair health and make them soft and silky.</p>
+                    <div class="service-details">
+                        <span class="duration"><i class="far fa-clock"></i> 50 Mins</span>
+                        <span class="price">₹900 - ₹1800</span>
+                    </div>
+                    <a href="booking.html" class="book-btn">Book Appointment</a>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=500&q=80" alt="Manicure" class="service-img">
+                <div class="service-info">
+                    <h3>Mani & Pedi</h3>
+                    <p>Hygienic manicure and pedicure services to take care of your hands and feet.</p>
+                    <div class="service-details">
+                        <span class="duration"><i class="far fa-clock"></i> 40 Mins</span>
+                        <span class="price">₹600 - ₹1200</span>
+                    </div>
+                    <a href="booking.html" class="book-btn">Book Appointment</a>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <img src="https://client-websites.blr1.digitaloceanspaces.com/peacocksalon/wp-content/uploads/2025/08/12162755/global-hair-color-1-1024x1024.jpg" alt="Hair Color" class="service-img">
+                <div class="service-info">
+                    <h3>Global Hair Coloring</h3>
+                    <p>Give your hair an attractive and fresh new look using ammonia-free colors.</p>
+                    <div class="service-details">
+                        <span class="duration"><i class="far fa-clock"></i> 90 Mins</span>
+                        <span class="price">₹1500 - ₹4000</span>
+                    </div>
+                    <a href="booking.html" class="book-btn">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+       <p>&copy; 2026 GlowStyle Salon. | All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const openBtn = document.getElementById('openMenu');
+        const closeBtn = document.getElementById('closeMenu');
+
+        // Function to open sidebar
+        openBtn.onclick = () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        };
+
+        // Function to close sidebar
+        const closeSidebar = () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        };
+
+        closeBtn.onclick = closeSidebar;
+        overlay.onclick = closeSidebar; // Close when clicking outside
+    </script>
+
+</body>
+</html>
